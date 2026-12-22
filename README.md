@@ -103,7 +103,7 @@ request to GitHub and no data from your library. Signed update manifests are not
 
 ## Status
 
-Working and tested: **96 unit tests** plus headless end-to-end runs in which the
+Working and tested: **100 unit tests** plus headless end-to-end runs in which the
 *exported files* are validated — XMP parsed as XML, EXIF read back out of the
 JPEG. The UI is responsive from 390 px up. See
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how it's built,
