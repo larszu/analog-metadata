@@ -85,13 +85,17 @@ npm run build   # type-check + production bundle
 npm i -D @tauri-apps/cli && npx tauri dev
 
 # mobile (iOS / Android)
-npm i @capacitor/core @capacitor/camera && npm i -D @capacitor/cli
-npm run build && npx cap sync
+# needs Node 24+, Xcode (iOS) or JDK 21 and the Android SDK (Android)
+npm run build
+npx cap add ios       # once, or: npx cap add android
+npx cap sync
 npx cap open ios      # or: npx cap open android
 ```
 
 Publishing a GitHub Release builds Windows, macOS, Android and iOS automatically
 ([`.github/workflows/release.yml`](.github/workflows/release.yml)).
+The builds are unsigned: a debug APK for Android and an app for iOS that can only be used to
+verify the build. The same workflow can be started by hand without creating a release.
 
 ## Updates
 

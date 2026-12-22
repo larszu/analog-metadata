@@ -6,12 +6,12 @@ name: Build release apps
 # Only fires on a published release or manual dispatch — never on push/PR — so it
 # doesn't gate ordinary pull requests.
 #
-# Signing: desktop and the Android debug build work with no secrets. Store-ready
-# signing needs secrets you add under Settings ▸ Secrets and variables ▸ Actions:
-#   Android release: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
-#                    ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
-#   iOS distribution: BUILD_CERTIFICATE_BASE64, P12_PASSWORD, PROVISIONING_PROFILE_BASE64
-# Without them the iOS job produces an unsigned build for verification only.
+# Nothing here is signed for distribution: the desktop installers are unsigned,
+# Android produces a debug APK and iOS an unsigned app for verification only.
+# Store-ready signing needs certificates and extra workflow steps.
+#
+# Capacitor is pinned in package.json. The android/ and ios/ projects are
+# generated on the runner and not committed.
 
 on:
   release:
@@ -79,16 +79,14 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-      - uses: android-actions/setup-android@v3
+          java-version: 21
+      # The Android SDK is preinstalled on the runner image.
       - run: npm ci
-      - name: Add Capacitor Android tooling
-        run: npm install @capacitor/core @capacitor/android && npm install -D @capacitor/cli
       - name: Build web assets
         run: npm run build
       - name: Generate & sync the native Android project
         run: |
-          npx cap add android || echo "android project already present"
+          test -d android || npx cap add android
           npx cap sync android
       - name: Assemble APK
         run: cd android && ./gradlew assembleDebug --no-daemon
@@ -101,6 +99,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
+          retention-days: 3
           path: android/app/build/outputs/apk/debug/*.apk
 
   # --- iOS (Capacitor) ------------------------------------------------------
@@ -113,17 +112,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Add Capacitor iOS tooling
-        run: npm install @capacitor/core @capacitor/ios && npm install -D @capacitor/cli
       - name: Build web assets
         run: npm run build
       - name: Generate & sync the native iOS project
         run: |
-          npx cap add ios || echo "ios project already present"
+          test -d ios || npx cap add ios
           npx cap sync ios
       - name: Build (unsigned) — verification without Apple secrets
         run: |
-          xcodebuild -workspace ios/App/App.xcworkspace \
+          xcodebuild -project ios/App/App.xcodeproj \
             -scheme App -configuration Release -sdk iphoneos \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive
@@ -134,4 +131,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ios-unsigned
+          retention-days: 3
           path: ${{ runner.temp }}/App-unsigned.zip
