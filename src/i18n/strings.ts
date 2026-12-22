@@ -276,4 +276,20 @@ export const de: Record<string, string> = {
 
   // Toasts / misc
   Loading: "Lädt",
+
+  // Updates
+  "Version & updates": "Version & Updates",
+  "Installed version {version}": "Installierte Version {version}",
+  "Updates come from your app store.": "Updates kommen aus deinem App-Store.",
+  "The web version updates when you reload the page.": "Die Web-Version aktualisiert sich beim Neuladen der Seite.",
+  "Check at start": "Beim Start suchen",
+  "Checking…": "Suche läuft …",
+  "Check for updates": "Nach Updates suchen",
+  "You have the latest version.": "Du hast die neueste Version.",
+  "Could not check. Your installed version keeps working.": "Die Prüfung hat nicht geklappt. Deine installierte Version läuft weiter.",
+  "Version {version} is available": "Version {version} ist verfügbar",
+  "Download the installer for your system and run it when no export is in progress. Your library stays on this device.":
+    "Lade das Installationsprogramm für dein System und starte es, wenn kein Export läuft. Deine Sammlung bleibt auf diesem Gerät.",
+  "Open download page": "Download-Seite öffnen",
+  Update: "Update",
 };

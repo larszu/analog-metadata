@@ -12,6 +12,7 @@ import {
 import { backupSummary, readBackup } from "../../core/backup";
 import type { Settings } from "../../domain/types";
 import { Field, useToast } from "../components";
+import { UpdateCard } from "../UpdateCard";
 import { usePrefs, type Lang, type ThemeChoice } from "../../app/prefs";
 
 export function SettingsPage() {
@@ -205,6 +206,8 @@ export function SettingsPage() {
           </p>
         )}
       </div>
+
+      <UpdateCard />
 
       <div className="card" style={{ maxWidth: 560, marginTop: 16 }}>
         <h3>{t("About the export")}</h3>

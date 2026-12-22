@@ -8,6 +8,10 @@
     "dialog:default",
     "dialog:allow-save",
     "fs:default",
-    "fs:allow-write-file"
+    "fs:allow-write-file",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [{ "url": "https://github.com/larszu/analog-metadata/releases/latest" }]
+    }
   ]
 }

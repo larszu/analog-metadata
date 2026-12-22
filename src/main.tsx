@@ -15,6 +15,7 @@ import { PrintBooklet } from "./ui/pages/PrintBooklet";
 import { SettingsPage } from "./ui/pages/Settings";
 import { ToastProvider } from "./ui/components";
 import { PrefsProvider } from "./app/prefs";
+import { UpdateProvider } from "./app/update";
 import "./styles/global.css";
 
 // Hash routing keeps deep links working from file:// origins inside the Tauri
@@ -44,7 +45,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <PrefsProvider>
       <ToastProvider>
-        <RouterProvider router={router} />
+        <UpdateProvider>
+          <RouterProvider router={router} />
+        </UpdateProvider>
       </ToastProvider>
     </PrefsProvider>
   </React.StrictMode>,
