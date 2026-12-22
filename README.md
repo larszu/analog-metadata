@@ -128,3 +128,6 @@ shooting calculators, more languages.
 
 React · TypeScript · Vite · Dexie (IndexedDB) · pdf-lib · piexifjs ·
 Tesseract.js · WebRTC · Open-Meteo · Tauri 2 · Capacitor
+
+The app icon comes from [larszu/lz-icons](https://github.com/larszu/lz-icons)
+(`src-tauri/icons/`, `public/`) — copy it from there, do not redraw it.
