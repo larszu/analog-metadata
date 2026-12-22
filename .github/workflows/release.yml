@@ -52,6 +52,13 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm ci
+      # The app shows and compares this version, so it has to match the release tag.
+      - name: Take the version from the release tag
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: npm version "${TAG#v}" --no-git-tag-version --allow-same-version
       - name: Build desktop app + attach to release
         uses: tauri-apps/tauri-action@v0
         env:

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useT } from "../app/prefs";
+import { useUpdate } from "../app/update";
 
 const NAV = [
   { to: "/", icon: "🎞️", label: "Overview", end: true },
@@ -20,6 +21,7 @@ const NAV = [
 export function Layout() {
   const [open, setOpen] = useState(false);
   const t = useT();
+  const { result } = useUpdate();
   const close = () => setOpen(false);
 
   const brand = (
@@ -62,6 +64,9 @@ export function Layout() {
             >
               <span className="ico">{item.icon}</span>
               <span className="lbl">{t(item.label)}</span>
+              {item.to === "/settings" && result?.status === "available" && (
+                <span className="badge warn">{t("Update")}</span>
+              )}
             </NavLink>
           ),
         )}

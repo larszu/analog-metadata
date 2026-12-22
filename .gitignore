@@ -8,6 +8,7 @@ dist-ssr/
 
 # native build artefacts
 src-tauri/target/
+src-tauri/gen/
 ios/App/Pods/
 ios/App/build/
 android/.gradle/

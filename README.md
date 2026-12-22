@@ -93,9 +93,17 @@ npx cap open ios      # or: npx cap open android
 Publishing a GitHub Release builds Windows, macOS, Android and iOS automatically
 ([`.github/workflows/release.yml`](.github/workflows/release.yml)).
 
+## Updates
+
+**Settings → Version & updates** shows the installed version. The desktop app can check GitHub
+for a newer release (at start, which you can switch off, or on demand) and shows version, date
+and notes before you open the download page. It never downloads or installs by itself. iOS and
+Android update through their stores; the web version updates on reload. The check sends a plain
+request to GitHub and no data from your library. Signed update manifests are not available yet.
+
 ## Status
 
-Working and tested: **96 unit tests** plus headless end-to-end runs in which the
+Working and tested: **100 unit tests** plus headless end-to-end runs in which the
 *exported files* are validated — XMP parsed as XML, EXIF read back out of the
 JPEG. The UI is responsive from 390 px up. See
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how it's built,
