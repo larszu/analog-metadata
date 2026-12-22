@@ -36,7 +36,7 @@ location data stays intact. Covered by tests in `core/csv.test.ts`.
 
 | Item | Assessment |
 |---|---|
-| **react-router 6.30.4** — 2 moderate advisories | Not reachable here: the SSR-hydration issue needs SSR (this app is client-only, `HashRouter`), and the open-redirect needs an attacker-controlled URL in `Link`/`navigate` — the only externally-influenced navigation (a scanned booklet QR) is gated on `db.rolls.get(id)`, so the id must already exist locally. The fix requires a **react-router 7 major migration**; deferred deliberately rather than bundled into a security fix. |
+| **react-router 6.30.4** — 2 moderate advisories | Resolved 2026-12: moved to react-router 7 (`npm audit` reports 0). |
 | **Tauri `"csp": null`** | The desktop shell ships without a Content-Security-Policy. Worth tightening before public distribution; not changed here because a CSP change can't be verified without running the Tauri build. |
 | **Device pairing accepts a scanned SDP offer** | By design — it's how pairing works — but pairing with a hostile QR opens a data channel to that peer. The received payload is only shown as an image / offered as a download, never executed. There is **no size cap** on an incoming transfer, so a malicious peer could exhaust memory. Only pair with codes you can see on your own screen. |
 | **OCR engine fetched from CDN** | The photo never leaves the device, but `tesseract.js` loads its worker/wasm/traineddata from a CDN on first use. README wording corrected to say so. Bundling the assets would make it fully offline. |
