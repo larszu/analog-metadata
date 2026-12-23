@@ -94,7 +94,7 @@ npx cap open ios      # or: npx cap open android
 
 Publishing a GitHub Release builds Windows, macOS, Android and iOS automatically
 ([`.github/workflows/release.yml`](.github/workflows/release.yml)).
-The builds are unsigned: a debug APK for Android and an app for iOS that can only be used to
+The macOS app is signed and notarised by Apple. The other builds are unsigned: a debug APK for Android and an app for iOS that can only be used to
 verify the build. The same workflow can be started by hand without creating a release.
 
 ## Updates
